@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "diamondhost": {
+      "type": "http",
+      "url": "https://panel.diamondhost.tw/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DIAMONDHOST_API_KEY}"
+      }
+    }
+  }
+}

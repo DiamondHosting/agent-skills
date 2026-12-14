@@ -1,0 +1,17 @@
+{
+  "name": "diamondhost",
+  "description": "鑽石託管（DiamondHost）官方 AI 外掛：管理遊戲伺服器的 Agent Skill 與遠端 MCP 設定。",
+  "owner": {
+    "name": "DiamondHosting",
+    "url": "https://diamondhost.tw"
+  },
+  "plugins": [
+    {
+      "name": "diamondhost",
+      "source": "./plugins/diamondhost",
+      "description": "用 AI 管理鑽石託管的遊戲伺服器：狀態、日誌、當機與卡頓診斷、檔案、插件與模組、備份、排程與玩家。",
+      "category": "game-server",
+      "tags": ["minecraft", "game-server", "mcp", "diamondhost"]
+    }
+  ]
+}

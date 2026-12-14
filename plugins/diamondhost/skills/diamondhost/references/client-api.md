@@ -14,7 +14,7 @@
 
 | 操作 | 對應 MCP 工具 | 方法與路徑 | 本文 | 範圍 |
 | --- | --- | --- | --- | --- |
-| 列出伺服器 | `list_servers` | `GET /` | | read |
+| 列出伺服器 | `list_servers` | `GET /`（站方管理員可加 `?type=admin` 或 `?type=admin-all`） | | read |
 | 伺服器詳細資料 | `get_server` | `GET /servers/{server}` | | read |
 | 資源與電源狀態 | `get_server_status` | `GET /servers/{server}/resources` | | read |
 | 活動紀錄 | `list_activity` | `GET /servers/{server}/activity` | | read |

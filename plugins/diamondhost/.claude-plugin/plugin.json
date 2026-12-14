@@ -1,7 +1,7 @@
 {
   "name": "diamondhost",
   "displayName": "鑽石託管 DiamondHost",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "用 AI 管理鑽石託管的遊戲伺服器：狀態、日誌、當機與卡頓診斷、檔案、插件與模組、備份、排程與玩家。包含 diamondhost skill 與遠端 MCP 伺服器設定（需要環境變數 DIAMONDHOST_API_KEY）。",
   "author": {
     "name": "DiamondHosting",

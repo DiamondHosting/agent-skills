@@ -4,7 +4,7 @@ description: 管理鑽石託管（DiamondHost, dash.diamondhost.tw）遊戲伺�
 license: MIT
 metadata:
   author: DiamondHosting
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # 鑽石託管伺服器管理
@@ -24,6 +24,7 @@ metadata:
 
 - 先呼叫 `list_servers`（API 退路：`GET /`），找出使用者指的伺服器。工具參數 `server` 要填清單中的短識別碼（例如 `1a2b3c4d`）或 UUID，不是伺服器名稱。
 - 名稱有多個符合或不確定時，列出候選（名稱＋識別碼）請使用者選，不要猜。
+- `list_servers` 預設只列出使用者擁有或被分享的伺服器。使用者是站方管理員、要找其他人的伺服器時，帶 `type: "admin"`（其他人的伺服器）或 `type: "admin-all"`（全部）；API 退路是 `GET /?type=admin`。非管理員帶這個參數只會拿到空清單。操作不屬於使用者的伺服器前，先確認伺服器名稱與識別碼。
 - 接著視需要呼叫 `get_server`、`get_server_status` 了解目前狀態，再開始其他操作。
 
 ## 3. 金鑰權限範圍

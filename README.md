@@ -26,7 +26,7 @@ scripts/package-skill.sh               產生 Claude.ai 上傳用的 zip
 
 ## 第一步：建立 API 金鑰
 
-1. 登入[面板](https://panel.diamondhost.tw)，前往「帳戶設定 → API 金鑰」。
+1. 登入[面板](https://dash.diamondhost.tw)，前往「帳戶設定 → API 金鑰」。
 2. 建立金鑰，選擇**權限範圍**（建議見下表），並視需要填寫「允許的 IP」。
 3. 金鑰（`ptlc_` 開頭）只會顯示一次，請立即存到安全的地方。
 
@@ -96,7 +96,7 @@ cp -R agent-skills/plugins/diamondhost/skills/diamondhost ~/.claude/skills/
 
 遠端 MCP 伺服器：
 
-- 網址：`https://panel.diamondhost.tw/api/mcp`
+- 網址：`https://dash.diamondhost.tw/api/mcp`
 - 傳輸方式：Streamable HTTP
 - 驗證：`Authorization: Bearer <API 金鑰>` 標頭
 - 支援 MCP 協定版本 2026-07-28、2025-11-25、2025-06-18、2025-03-26
@@ -108,7 +108,7 @@ AI 看得到的工具會依金鑰的權限範圍而不同。以下設定都從�
 安裝外掛時已包含 MCP 設定。只想單獨設定 MCP 時（注意使用**單引號**，讓 Claude Code 在執行時才讀取環境變數，而不是把金鑰寫進設定檔）：
 
 ```bash
-claude mcp add --transport http --scope user diamondhost https://panel.diamondhost.tw/api/mcp \
+claude mcp add --transport http --scope user diamondhost https://dash.diamondhost.tw/api/mcp \
   --header 'Authorization: Bearer ${DIAMONDHOST_API_KEY}'
 ```
 
@@ -120,7 +120,7 @@ claude mcp add --transport http --scope user diamondhost https://panel.diamondho
 {
   "mcpServers": {
     "diamondhost": {
-      "url": "https://panel.diamondhost.tw/api/mcp",
+      "url": "https://dash.diamondhost.tw/api/mcp",
       "headers": {
         "Authorization": "Bearer ${env:DIAMONDHOST_API_KEY}"
       }
@@ -146,7 +146,7 @@ claude mcp add --transport http --scope user diamondhost https://panel.diamondho
   "servers": {
     "diamondhost": {
       "type": "http",
-      "url": "https://panel.diamondhost.tw/api/mcp",
+      "url": "https://dash.diamondhost.tw/api/mcp",
       "headers": {
         "Authorization": "Bearer ${input:diamondhost-api-key}"
       }
@@ -162,7 +162,7 @@ VS Code 文件說明 `.vscode/mcp.json` 屬於即將淘汰的 Local harness，�
   "mcpServers": {
     "diamondhost": {
       "type": "http",
-      "url": "https://panel.diamondhost.tw/api/mcp",
+      "url": "https://dash.diamondhost.tw/api/mcp",
       "headers": {
         "Authorization": "Bearer ${DIAMONDHOST_API_KEY}"
       }
@@ -177,14 +177,14 @@ VS Code 文件說明 `.vscode/mcp.json` 屬於即將淘汰的 Local harness，�
 
 ```toml
 [mcp_servers.diamondhost]
-url = "https://panel.diamondhost.tw/api/mcp"
+url = "https://dash.diamondhost.tw/api/mcp"
 bearer_token_env_var = "DIAMONDHOST_API_KEY"
 ```
 
 或執行：
 
 ```bash
-codex mcp add diamondhost --url https://panel.diamondhost.tw/api/mcp --bearer-token-env-var DIAMONDHOST_API_KEY
+codex mcp add diamondhost --url https://dash.diamondhost.tw/api/mcp --bearer-token-env-var DIAMONDHOST_API_KEY
 ```
 
 ### Claude.ai 網頁版、ChatGPT 自訂連接器

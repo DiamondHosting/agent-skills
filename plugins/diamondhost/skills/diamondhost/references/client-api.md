@@ -1,6 +1,6 @@
 # Client API 退路參考
 
-沒有 MCP 工具時，用 `scripts/dh-api.sh METHOD PATH [BODY]` 呼叫 Client API。以下路徑都相對於基礎網址 `https://panel.diamondhost.tw/api/client`（可用環境變數 `DIAMONDHOST_API_URL` 覆寫），`{server}` 是伺服器短識別碼或 UUID。完整文件：https://docs.diamondhost.tw/docs/client-api
+沒有 MCP 工具時，用 `scripts/dh-api.sh METHOD PATH [BODY]` 呼叫 Client API。以下路徑都相對於基礎網址 `https://dash.diamondhost.tw/api/client`（可用環境變數 `DIAMONDHOST_API_URL` 覆寫），`{server}` 是伺服器短識別碼或 UUID。完整文件：https://docs.diamondhost.tw/docs/client-api
 
 「範圍」欄是 API 金鑰最低需要的權限範圍：唯讀 `read`、可操作 `operate`、完整 `full`。
 

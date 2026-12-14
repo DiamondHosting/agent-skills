@@ -1,6 +1,6 @@
 ---
 name: diamondhost
-description: 管理鑽石託管（DiamondHost, panel.diamondhost.tw）遊戲伺服器：查詢 Minecraft 伺服器狀態與資源、讀取控制台與 latest.log 日誌、診斷開不起來或當機、卡頓與 TPS、檔案與 server.properties、安裝插件與模組（Modrinth）、備份與還原、排程重啟、白名單、OP 與封鎖玩家。優先使用 diamondhost MCP 工具，沒有時改用 Client API。Use when the user wants to manage, monitor, troubleshoot or fix a DiamondHost / 鑽石託管 game server - Minecraft server status, console logs, crashes, server won't start, lag, low TPS, files, plugins, mods, backups, schedules, whitelist, ops or players.
+description: 管理鑽石託管（DiamondHost, dash.diamondhost.tw）遊戲伺服器：查詢 Minecraft 伺服器狀態與資源、讀取控制台與 latest.log 日誌、診斷開不起來或當機、卡頓與 TPS、檔案與 server.properties、安裝插件與模組（Modrinth）、備份與還原、排程重啟、白名單、OP 與封鎖玩家。優先使用 diamondhost MCP 工具，沒有時改用 Client API。Use when the user wants to manage, monitor, troubleshoot or fix a DiamondHost / 鑽石託管 game server - Minecraft server status, console logs, crashes, server won't start, lag, low TPS, files, plugins, mods, backups, schedules, whitelist, ops or players.
 metadata:
   author: DiamondHosting
   version: "0.1.0"
@@ -17,7 +17,7 @@ metadata:
 1. **MCP 工具**：如果可用的工具中有 `list_servers`、`get_server_status` 等鑽石託管工具（名稱可能帶前綴，例如 `mcp__diamondhost__list_servers`），一律使用 MCP。
 2. **Client API 退路**：沒有 MCP、但可以執行 shell，且環境變數 `DIAMONDHOST_API_KEY` 已設定時，使用此 skill 目錄下的 `scripts/dh-api.sh`（在 Claude Code 中路徑為 `${CLAUDE_SKILL_DIR}/scripts/dh-api.sh`）。端點與請求格式見 [references/client-api.md](references/client-api.md)。
    - 只用 `[ -n "${DIAMONDHOST_API_KEY:-}" ] && echo 已設定 || echo 未設定` 檢查是否設定，**絕對不要**印出、回顯或記錄金鑰本身（不要執行 `echo $DIAMONDHOST_API_KEY`、`env`、`printenv`、`set -x`）。
-3. **都沒有時**：改為顧問模式，依 [references/workflows.md](references/workflows.md) 的流程引導使用者在面板（https://panel.diamondhost.tw）上自行操作，並告訴使用者可以照 https://docs.diamondhost.tw/docs/client-api/ai-assistant 設定 MCP。**不要**請使用者把 API 金鑰貼到對話中；需要日誌時，請使用者先遮蔽 IP、密碼等敏感資訊再貼上。
+3. **都沒有時**：改為顧問模式，依 [references/workflows.md](references/workflows.md) 的流程引導使用者在面板（https://dash.diamondhost.tw）上自行操作，並告訴使用者可以照 https://docs.diamondhost.tw/docs/client-api/ai-assistant 設定 MCP。**不要**請使用者把 API 金鑰貼到對話中；需要日誌時，請使用者先遮蔽 IP、密碼等敏感資訊再貼上。
 
 ## 2. 第一步一定是找出伺服器
 

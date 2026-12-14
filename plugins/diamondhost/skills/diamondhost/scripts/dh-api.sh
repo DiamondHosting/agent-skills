@@ -8,7 +8,7 @@
 #
 # 環境變數：
 #   DIAMONDHOST_API_KEY  必填，API 金鑰（ptlc_ 開頭）。本腳本不會輸出金鑰。
-#   DIAMONDHOST_API_URL  選填，預設 https://panel.diamondhost.tw/api/client
+#   DIAMONDHOST_API_URL  選填，預設 https://dash.diamondhost.tw/api/client
 #   DH_CONTENT_TYPE      選填，有本文時的 Content-Type，預設 application/json
 #                        （寫入檔案時用 text/plain）
 #
@@ -48,7 +48,7 @@ if [ -z "${DIAMONDHOST_API_KEY:-}" ]; then
 	exit 3
 fi
 
-base=${DIAMONDHOST_API_URL:-https://panel.diamondhost.tw/api/client}
+base=${DIAMONDHOST_API_URL:-https://dash.diamondhost.tw/api/client}
 base=${base%/}
 case "$base" in
 https://* | http://localhost:* | http://localhost/* | http://127.0.0.1:* | http://127.0.0.1/*) ;;

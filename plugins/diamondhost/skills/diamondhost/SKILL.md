@@ -1,6 +1,7 @@
 ---
 name: diamondhost
 description: 管理鑽石託管（DiamondHost, dash.diamondhost.tw）遊戲伺服器：查詢 Minecraft 伺服器狀態與資源、讀取控制台與 latest.log 日誌、診斷開不起來或當機、卡頓與 TPS、檔案與 server.properties、安裝插件與模組（Modrinth）、備份與還原、排程重啟、白名單、OP 與封鎖玩家。優先使用 diamondhost MCP 工具，沒有時改用 Client API。Use when the user wants to manage, monitor, troubleshoot or fix a DiamondHost / 鑽石託管 game server - Minecraft server status, console logs, crashes, server won't start, lag, low TPS, files, plugins, mods, backups, schedules, whitelist, ops or players.
+license: MIT
 metadata:
   author: DiamondHosting
   version: "0.1.0"

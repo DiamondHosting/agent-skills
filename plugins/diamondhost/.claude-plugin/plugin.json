@@ -9,6 +9,7 @@
   },
   "homepage": "https://docs.diamondhost.tw/docs/client-api/ai-assistant",
   "repository": "https://github.com/DiamondHosting/agent-skills",
+  "license": "MIT",
   "keywords": [
     "minecraft",
     "game-server",

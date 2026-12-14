@@ -224,3 +224,7 @@ skill 會要求 AI 在開關機、覆寫檔案、取代同名檔案、刪除、�
 - 每次發布更新時，同步提高 `plugins/diamondhost/.claude-plugin/plugin.json` 的 `version` 與 `SKILL.md` 的 `metadata.version`；已安裝的使用者要看到新版本號才會更新。
 - 執行 `scripts/package-skill.sh` 產生 Claude.ai 上傳用的 zip（`dist/` 不提交）。
 - 外掛市集名稱為 `diamondhost`（`agent-skills` 是 Claude Code 保留的市集名稱，不能使用）。
+
+## 授權
+
+本儲存庫以 [MIT 授權條款](LICENSE) 釋出。

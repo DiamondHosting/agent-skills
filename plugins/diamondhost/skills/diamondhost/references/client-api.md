@@ -24,7 +24,7 @@
 | 修改啟動變數 | `set_startup_variable` | `PUT /servers/{server}/startup/variable` | `{"key":"SERVER_JARFILE","value":"server.jar"}` | operate |
 | 連接埠清單 | `list_allocations` | `GET /servers/{server}/network/allocations` | | read |
 
-控制台指令透過 API 送出後不會直接回傳輸出；需要結果時，稍等幾秒再讀 `logs/latest.log`。`GET /servers/{server}/websocket`（即時控制台）在唯讀範圍下不可用。
+控制台指令透過 API 送出後不會直接回傳輸出；需要結果時，稍等幾秒再讀 `logs/latest.log`。主控台 WebSocket 權杖（`GET /servers/{server}/websocket`）唯讀範圍拿不到，可操作與完整範圍可以。
 
 ## 檔案
 
@@ -35,6 +35,7 @@
 | 列出目錄 | `list_files` | `GET /list?directory=/plugins` | | read |
 | 讀取檔案 | `read_file` | `GET /contents?file=/server.properties` | | read |
 | 讀取控制台日誌 | `read_console_log` | `GET /contents?file=/logs/latest.log` | | read |
+| 列出記錄檔與當機報告 | `scan_logs` | `GET /servers/{server}/mclogs/scan`（完整路徑，不在 `files` 底下） | | read |
 | 讀取 server.properties | `get_server_properties` | `GET /contents?file=/server.properties` | | read |
 | 寫入（覆寫）檔案 | `write_file`、`update_server_properties` | `POST /write?file=/server.properties` | 純文字檔案內容（`DH_CONTENT_TYPE=text/plain`） | operate |
 | 重新命名或移動 | `rename_file` | `PUT /rename` | `{"root":"/","files":[{"from":"a.txt","to":"b.txt"}]}` | operate |
@@ -42,11 +43,16 @@
 | 建立資料夾 | `create_folder` | `POST /create-folder` | `{"root":"/","name":"plugins"}` | operate |
 | 壓縮 | | `POST /compress` | `{"root":"/","files":["world"]}` | operate |
 | 解壓縮 | | `POST /decompress` | `{"root":"/","file":"backup.zip"}` | operate |
-| 刪除（無法復原） | `delete_files` | `POST /delete` | `{"root":"/","files":["old.txt"]}` | full |
+| 從網址下載到伺服器 | | `POST /pull` | `{"url":"https://…","directory":"/","filename":"a.jar"}` | operate |
+| 修改檔案權限 | | `POST /chmod` | `{"root":"/","files":[{"file":"start.sh","mode":"755"}]}` | operate |
+| 刪除（移到回收桶） | `delete_files` | `POST /delete` | `{"root":"/","files":["old.txt"]}` | full |
 
 - 查詢參數中的路徑若含空白或特殊字元，要先做 URL 編碼（例如空白寫成 `%20`）。
-- `contents` 讀大型檔案（例如很長的 latest.log）會回傳整個檔案，只取需要的結尾部分分析，不要整份貼給使用者。
-- 取得上傳網址（`GET /upload`）在唯讀範圍下不可用。
+- `contents` 讀大型檔案（例如很長的 latest.log）會回傳整個檔案，只取需要的結尾部分分析，不要整份貼給使用者。檔案超過面板編輯器的大小上限（預設 5 MB）時會回錯誤，請使用者在面板下載。
+- `mclogs/scan` 只列出記錄檔與當機報告（名稱、路徑、大小、修改時間、類型，新的在前），不分析內容；挑出要看的檔案後再用 `contents` 讀取。
+- 刪除的檔案會移到伺服器的回收桶，使用者可以在面板還原；永久刪除只能在面板的回收桶操作。
+- **同名檔案會被取代**：重新命名或移動（`rename`）、解壓縮（`decompress`）、從網址下載（`pull`），以及從回收桶還原時選擇覆寫，都可能取代目的地已存在的同名檔案。執行前先用 `list` 確認目的地，有同名檔案時先取得使用者同意。
+- 取得上傳網址（`GET /upload`）唯讀範圍拿不到，可操作與完整範圍可以。
 
 ## 備份
 
@@ -55,8 +61,8 @@
 | 操作 | 對應 MCP 工具 | 方法與路徑 | 本文 | 範圍 |
 | --- | --- | --- | --- | --- |
 | 列出備份 | `list_backups` | `GET /` | | read |
-| 建立備份 | `create_backup` | `POST /` | `{"name":"更新前備份","ignored":"","is_locked":false}` | operate |
-| 還原備份（覆蓋目前檔案） | `restore_backup` | `POST /{backup}/restore` | `{"truncate":false}`（`true` 會先清除現有檔案） | full |
+| 建立備份（達到上限時失敗，不會刪除舊備份） | `create_backup` | `POST /` | `{"name":"更新前備份","ignored":"","is_locked":false}` | operate |
+| 還原備份（覆蓋目前檔案） | `restore_backup` | `POST /{backup}/restore` | `{"truncate":false}`（`true` 會先刪除伺服器上的所有檔案再還原） | full |
 | 刪除備份 | `delete_backup` | `DELETE /{backup}` | | full |
 
 ## 排程
@@ -69,8 +75,12 @@
 | 建立排程 | | `POST /` | 見下方 | operate |
 | 更新排程 | | `POST /{schedule}` | 同建立 | operate |
 | 立即執行 | `run_schedule` | `POST /{schedule}/execute` | | operate |
-| 新增任務 | | `POST /{schedule}/tasks` | 見下方 | operate |
-| 更新任務 | | `POST /{schedule}/tasks/{task}` | 同新增 | operate |
+| 刪除排程 | | `DELETE /{schedule}` | | full |
+| 新增工作 | | `POST /{schedule}/tasks` | 見下方 | full |
+| 更新工作 | | `POST /{schedule}/tasks/{task}` | 同新增 | full |
+| 刪除工作 | | `DELETE /{schedule}/tasks/{task}` | | full |
+
+排程裡的工作可以設成刪除檔案或建立會輪替（刪除最舊未鎖定）的備份，所以**新增、修改或刪除工作只有完整範圍可以**；可操作範圍只能建立、修改與執行排程本身。執行排程（`execute`）前，先用 `GET /` 確認裡面有哪些工作並告知使用者。
 
 建立排程本文：
 
@@ -87,7 +97,7 @@
 }
 ```
 
-新增任務本文（`action` 為 `command`、`power` 或 `backup`；`time_offset` 是距離上一個任務的延遲秒數）：
+新增工作本文（`action` 為 `command`、`power` 或 `backup`；`time_offset` 是距離上一個工作的延遲秒數）：
 
 ```json
 {
@@ -98,7 +108,7 @@
 }
 ```
 
-刪除排程或任務屬於刪除操作，執行前要先取得使用者明確同意。
+刪除排程或工作前要先取得使用者明確同意。
 
 ## 玩家管理（Minecraft）
 
@@ -116,14 +126,13 @@
 | 解除封鎖 | `unban` | `DELETE /ban` | `{"uuid":"<玩家 UUID>"}` | operate |
 | 開關白名單 | | `POST /whitelist/status` | `{"enabled":true}` | operate |
 
-移除類動作要用玩家 UUID，先從 `GET /` 的結果找出對應的 UUID。
+REST 的移除類動作與踢出要用玩家 UUID，先從 `GET /` 的結果找出對應的 UUID（MCP 的 `manage_player` 會自動從名稱查出 UUID）。封鎖 IP（`PUT`／`DELETE /ban-ip`、`PUT /ban-ip-player`）也是可操作範圍；殺死玩家、清空背包、清除玩家資料與設定玩家屬性需要完整範圍。
 
 ## 只能透過 MCP 或面板的功能
 
 以下功能沒有公開文件的 REST 端點，API 退路無法使用，請改用 MCP 或請使用者在面板操作：
 
 - `get_tps`（TPS／MSPT）
-- `scan_logs`（日誌分析；退路請自行讀取 `logs/latest.log` 判斷）
 - `list_installed_mods`（退路可用 `GET /files/list?directory=/mods` 或 `/plugins` 代替）
 - `search_mods`、`install_mod`（Modrinth 搜尋與安裝）
 - `reinstall_server`
